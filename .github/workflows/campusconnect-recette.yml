@@ -1,0 +1,34 @@
+name: Recette CampusConnect Sprint 3
+on:
+  push:
+    branches:
+      - test/campusconnect-recette-sprint3
+permissions:
+  contents: read
+jobs:
+  recette:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Assembler les branches du sprint dans le runner
+        run: |
+          git config user.name 'Recette CampusConnect'
+          git config user.email 'recette@users.noreply.github.com'
+          for branch in feature/TD1-49-socle-prototype feature/TD1-25-creer-compte feature/TD1-26-connexion feature/TD1-28-evenements-a-venir feature/TD1-31-inscription-evenement; do
+            git merge --no-edit "origin/$branch"
+          done
+          git log --oneline -12
+      - name: Installer Playwright
+        run: python3 -m pip install playwright
+      - name: Exécuter la recette du dépôt
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory prototype > /tmp/campusconnect-server.log 2>&1 &
+          for attempt in 1 2 3 4 5; do
+            if curl --fail --silent http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          python3 tests/recette.py http://127.0.0.1:8765/
