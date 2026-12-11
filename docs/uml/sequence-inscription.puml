@@ -1,0 +1,43 @@
+@startuml sequence-inscription
+' CampusConnect — diagramme de séquence : s'inscrire à un événement (US07, TD1-31)
+' Tel que réalisé dans le prototype du Sprint 3.
+autonumber
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequence {
+  ParticipantBackgroundColor #F8FAFC
+  ParticipantBorderColor #1D3A8A
+  LifeLineBorderColor #94A3B8
+}
+
+actor "Étudiant" as E
+participant "Page de l'événement\n(evenement.html)" as UI
+participant "Règles d'inscription\n(inscriptions.js)" as R
+database "Stockage du navigateur\n(localStorage)" as S
+
+E -> UI : clique sur « S'inscrire »
+UI -> R : inscrire(idEvenement)
+R -> S : lire la session, l'événement et ses inscrits
+S --> R : données
+
+alt l'étudiant n'est pas connecté
+  R --> UI : refus (NON_CONNECTE)
+  UI --> E : « Connectez-vous pour vous inscrire » + lien de connexion
+else l'étudiant est déjà inscrit
+  R --> UI : refus (DEJA_INSCRIT)
+  UI --> E : « Vous êtes déjà inscrit(e) à cet événement »
+else l'événement est complet (50 inscrits)
+  R --> UI : refus (COMPLET)
+  UI --> E : « Inscription refusée : l'événement est complet »
+else des places sont disponibles
+  R -> S : enregistrer l'inscription
+  R --> UI : inscription acceptée
+  UI --> E : confirmation, places restantes mises à jour,\nbouton « Inscrit(e) ✓ »
+end
+
+note over E, S
+  En cas de refus, aucune inscription n'est créée.
+  Architecture cible : POST /api/events/{id}/registrations
+  -> 201 Created / 409 Conflict (complet ou déjà inscrit) / 401 Unauthorized
+end note
+@enduml
