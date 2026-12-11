@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusConnect — Accueil</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%93%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header id="entete"></header>
+
+  <main>
+    <section class="hero">
+      <h1>Les événements de votre campus, à portée de clic.</h1>
+      <p class="sous-titre">Conférences, ateliers, soirées, sport : consultez ce qui arrive et réservez votre place en un clic.</p>
+      <div class="actions">
+        <a class="bouton" href="evenements.html">Voir les événements</a>
+        <a class="bouton secondaire" href="creer-compte.html">Créer un compte</a>
+      </div>
+    </section>
+
+    <section class="panneau-demo" aria-labelledby="titre-demo">
+      <h2 id="titre-demo">Prototype — Sprint 3</h2>
+      <p>Ce prototype fonctionne sans serveur : les comptes, la session et les inscriptions sont enregistrés dans votre navigateur (localStorage). Les événements sont des données de démonstration.</p>
+      <div class="actions">
+        <button type="button" class="bouton secondaire" id="reinitialiser">Réinitialiser les données de démo</button>
+        <a href="evenements.html?demo=vide">Voir l'affichage quand aucun événement n'est à venir</a>
+      </div>
+      <p id="message" class="message" hidden role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>CampusConnect · prototype pédagogique EFREI · Jira TD1 · Sprint 3</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.getElementById('reinitialiser').addEventListener('click', function () {
+      CC.reinitialiserDemo();
+      CC.afficherEntete();
+      CC.afficherMessage(document.getElementById('message'), 'Données de démonstration réinitialisées.', 'succes');
+    });
+  </script>
+</body>
+</html>
