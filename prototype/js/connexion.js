@@ -3,8 +3,9 @@
 
   function destination() {
     var retour = CC.parametre('retour');
-    var detail = /^evenement.html?id=([a-z0-9-]+)$/.exec(retour || '');
-    return detail && CC.evenement(detail[1]) ? retour : 'evenements.html';
+    var prefixe = 'evenement.html?id=';
+    var identifiant = retour && retour.startsWith(prefixe) ? retour.slice(prefixe.length) : '';
+    return /^[a-z0-9-]+$/.test(identifiant) && CC.evenement(identifiant) ? retour : 'evenements.html';
   }
 
   var formulaire = document.getElementById('form-connexion');
