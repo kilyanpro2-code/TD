@@ -32,3 +32,6 @@ jobs:
             sleep 1
           done
           python3 tests/recette.py http://127.0.0.1:8765/
+      - name: Afficher le journal HTTP
+        if: always()
+        run: cat /tmp/campusconnect-server.log || true
