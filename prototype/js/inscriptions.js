@@ -40,7 +40,8 @@
     var inscriptions = CC.toutesInscriptions();
     inscriptions[e.id] = inscriptions[e.id] || [];
     inscriptions[e.id].push(CC.normaliserEmail(session.email));
-    CC.ecrire(CC.CLES.inscriptions, inscriptions);
+    // La confirmation n'est donnée que si l'inscription est bien enregistrée (revue de Dahim sur la PR #4).
+    if (!CC.ecrire(CC.CLES.inscriptions, inscriptions)) { return { ok: false, code: 'STOCKAGE' }; }
     return { ok: true };
   };
 
@@ -58,6 +59,7 @@
     INTROUVABLE: 'Cet événement n\'existe pas.',
     TERMINE: 'Cet événement est terminé : les inscriptions sont closes.',
     DEJA_INSCRIT: 'Vous êtes déjà inscrit(e) à cet événement.',
-    COMPLET: 'Inscription refusée : l\'événement est complet (' + CC.CAPACITE_PAR_DEFAUT + ' places).'
+    COMPLET: 'Inscription refusée : l\'événement est complet (' + CC.CAPACITE_PAR_DEFAUT + ' places).',
+    STOCKAGE: 'Votre inscription n\'a pas pu être enregistrée dans ce navigateur. Réessayez.'
   };
 })(window.CC);
