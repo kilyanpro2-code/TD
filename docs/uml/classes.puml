@@ -1,0 +1,79 @@
+@startuml classes
+' CampusConnect — diagramme de classes (modèle métier cible)
+' Le prototype du Sprint 3 stocke ces données dans le navigateur (localStorage).
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam class {
+  BackgroundColor #F8FAFC
+  BorderColor #1D3A8A
+}
+
+abstract class Utilisateur {
+  - email : String
+  - sel : String
+  - empreinteMotDePasse : String
+  - creeLe : DateTime
+  + seConnecter(email : String, motDePasse : String) : Boolean
+  + seDeconnecter() : void
+}
+
+class Etudiant {
+  - centresInteret : Categorie [0..*]
+  + sInscrire(e : Evenement) : Inscription
+  + annulerInscription(i : Inscription) : void
+  + mesEvenements() : Evenement [0..*]
+}
+
+class Organisateur {
+  - association : String
+  + creerEvenement(titre, date, lieu, categorie) : Evenement
+  + publier(e : Evenement) : void
+}
+
+class Evenement {
+  - id : String
+  - titre : String
+  - description : String
+  - date : DateTime
+  - lieu : String
+  - categorie : Categorie
+  - capacite : Integer = 50
+  + estAVenir() : Boolean
+  + nombreInscrits() : Integer
+  + placesRestantes() : Integer
+  + estComplet() : Boolean
+}
+
+class Inscription {
+  - dateInscription : DateTime
+  - statut : StatutInscription
+}
+
+enum Categorie {
+  CONFERENCE
+  ATELIER
+  CARRIERE
+  LOISIRS
+  SOIREE
+  SPORT
+}
+
+enum StatutInscription {
+  CONFIRMEE
+  ANNULEE
+}
+
+Utilisateur <|-- Etudiant
+Utilisateur <|-- Organisateur
+Organisateur "1" -- "0..*" Evenement : organise >
+Etudiant "1" -- "0..*" Inscription : effectue >
+Evenement "1" *-- "0..50" Inscription : reçoit >
+Evenement --> Categorie
+Inscription --> StatutInscription
+
+note bottom of Evenement
+  capacite = 50 par défaut (décision du Daily Scrum 2) ;
+  capacité réglable par l'organisateur : US11b (TD1-41)
+end note
+@enduml

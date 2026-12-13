@@ -1,0 +1,46 @@
+@startuml cas-utilisation
+' CampusConnect — diagramme de cas d'utilisation
+' En vert : fonctionnalités réalisées dans le prototype du Sprint 3.
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam usecase {
+  BackgroundColor #F8FAFC
+  BorderColor #1D3A8A
+}
+
+actor "Étudiant" as E
+actor "Organisateur\nd'événement" as O
+
+rectangle "CampusConnect" {
+  usecase "Créer un compte\n(US01)" as UC01 #D1FAE5
+  usecase "Se connecter\n(US02)" as UC02 #D1FAE5
+  usecase "Consulter les événements\nà venir (US04)" as UC04 #D1FAE5
+  usecase "Rechercher ou filtrer\nles événements (US05, US06)" as UC05
+  usecase "S'inscrire à un événement\n(US07)" as UC07 #D1FAE5
+  usecase "Vérifier les places\ndisponibles" as UCV #D1FAE5
+  usecase "Annuler son inscription\n(US08)" as UC08
+  usecase "Créer et publier\nun événement (US11)" as UC11
+  usecase "Modifier un événement\n(US12)" as UC12
+  usecase "Consulter la liste\ndes inscrits (US14)" as UC14
+}
+
+E -- UC01
+E -- UC02
+E -- UC04
+E -- UC05
+E -- UC07
+E -- UC08
+UC07 ..> UCV : <<include>>
+UC05 ..> UC04 : <<extend>>
+
+O -- UC02
+O -- UC11
+O -- UC12
+O -- UC14
+
+legend bottom
+  En vert : réalisé dans le prototype (Sprint 3). Les autres cas restent dans le Product Backlog.
+endlegend
+@enduml
