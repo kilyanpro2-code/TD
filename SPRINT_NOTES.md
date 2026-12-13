@@ -24,4 +24,4 @@ Autres Stories du Sprint : TD1-26 (US02 — Se connecter, 2 SP) et TD1-28 (US04 
 - **Obstacle traité (simulé)** : le critère « événement complet » d'US07 n'avait pas de capacité définie. Décision : 50 places par défaut pour le Sprint 2, la capacité configurable étant portée par US11b.
 - **Règle WIP** : 2 éléments « En cours » maximum par personne.
 
-> Document de planification uniquement : ce dépôt ne contient ni application ni pipeline. Les statuts du tableau Jira (« En cours ») sont simulés pour l'exercice pédagogique du TD3 ; aucune fonctionnalité n'est réellement développée.
+> Note du 03/11/2026, pendant le Sprint 2 : document de planification uniquement, le dépôt ne contenait ni application ni pipeline. Les statuts du tableau Jira (« En cours ») étaient simulés pour l'exercice pédagogique du TD3 ; aucune fonctionnalité n'était encore développée. Le prototype a été réalisé ensuite, au Sprint 3 (voir le README).
