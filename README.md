@@ -31,8 +31,8 @@ Comptes de démonstration : aucun, la démo commence par la création d'un compt
 | User Story | Jira | Priorité | État |
 |---|---|---|---|
 | US01 Créer un compte | [TD1-25](https://efrei-team-hp2s33a6.atlassian.net/browse/TD1-25) | Must | Prototype : critères 1 et 2 ✅ ; email de confirmation ❌ (pas de serveur) |
-| US02 Se connecter | [TD1-26](https://efrei-team-hp2s33a6.atlassian.net/browse/TD1-26) | Must | Prototype, en cours (Dahim) |
-| US04 Consulter les événements à venir | [TD1-28](https://efrei-team-hp2s33a6.atlassian.net/browse/TD1-28) | Must | Prototype, en cours (Dahim) |
+| US02 Se connecter | [TD1-26](https://efrei-team-hp2s33a6.atlassian.net/browse/TD1-26) | Must | Prototype ✅ (Dahim, PR #6) |
+| US04 Consulter les événements à venir | [TD1-28](https://efrei-team-hp2s33a6.atlassian.net/browse/TD1-28) | Must | Prototype ✅ (Dahim, PR #7) |
 | US07 S'inscrire à un événement | [TD1-31](https://efrei-team-hp2s33a6.atlassian.net/browse/TD1-31) | Must | Prototype ✅ (capacité fixe de 50 places) |
 | US11a / US11b Créer et publier un événement | [TD1-40](https://efrei-team-hp2s33a6.atlassian.net/browse/TD1-40) / [TD1-41](https://efrei-team-hp2s33a6.atlassian.net/browse/TD1-41) | Must / Should | Product Backlog |
 | US05, US08, US10, US12 | Jira | Should | Product Backlog |
