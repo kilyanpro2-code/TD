@@ -4,7 +4,11 @@ CampusConnect est une application qui permet aux étudiants de **découvrir les 
 
 Projet fil rouge du module « Conduire et documenter un projet en mode Agile » (EFREI, Bachelor 1, 2026-2027), mené en Scrum avec Jira, Confluence et GitHub.
 
-**Équipe :** Kilyan Bordin · Dahim Ouhadda
+**Équipe :** Kilyan Bordin (Product Owner) · Dahim Ouhadda (Scrum Master) · Ariles Makhlouf (développeur)
+
+**Sprint Goal du Sprint 3 (11 au 18 décembre 2026) :** permettre à un étudiant, dans un prototype web démontrable, de créer son compte, de se connecter, de découvrir les événements à venir et de s'inscrire à un événement, avec un refus si l'événement est complet.
+
+**Projet Jira :** [tableau du Sprint](https://efrei-team-hp2s33a6.atlassian.net/jira/software/projects/TD1/boards/35) · [Product Backlog](https://efrei-team-hp2s33a6.atlassian.net/jira/software/projects/TD1/boards/35/backlog)
 
 ## État réel du projet
 
